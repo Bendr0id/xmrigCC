@@ -5,6 +5,9 @@
 /cmake-build-*
 /scripts/build
 /scripts/deps
+/scripts/build_and_package.sh
+/scripts/make_release.sh
+/scripts/build_in_docker.sh
 CMakeCache.txt
 cmake_install.cmake
 Makefile
@@ -20,3 +23,4 @@ Testing/
 .cmake/api/v1/reply
 xmrig*
 *ninja*
+/release
