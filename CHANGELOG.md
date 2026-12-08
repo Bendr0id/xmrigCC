@@ -1,5 +1,5 @@
 # 3.5.0
-* Rebase on latest xmrig-6.26.0
+* Rebase on latest xmrig-6.27.0
   * RandomX V2 (`rx/2`)
 * Removed Virel RandomX variant (`rx/vrl`) [DEAD]
 * Removed Tuske RandomX variant (`rx/tuske`) [DEAD]
