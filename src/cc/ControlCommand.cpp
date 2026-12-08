@@ -70,10 +70,8 @@ bool ControlCommand::parseFromJson(const rapidjson::Document& document)
       LOG_ERR("Parse Error, JSON does not contain: command");
     }
   }
-  else
-  {
-    LOG_ERR("Parse Error, JSON does not contain: control_command");
-  }
+  // an answer without "control_command" means "nothing queued": the normal
+  // case, not a parse error - the caller logs it as such
 
   return result;
 }
