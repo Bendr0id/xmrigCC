@@ -1,6 +1,6 @@
 # XMRigCC
 
-<p align="center">
+<p>
   <a href="https://github.com/Bendr0id/xmrigCC/actions/workflows/build_ubuntu.yml"><img src="https://github.com/Bendr0id/xmrigCC/actions/workflows/build_ubuntu.yml/badge.svg" alt="Build"></a>
   <a href="https://github.com/Bendr0id/xmrigCC/releases"><img src="https://img.shields.io/github/release/bendr0id/xmrigCC/all.svg" alt="GitHub release"></a>
   <a href="https://github.com/Bendr0id/xmrigCC/releases"><img src="https://img.shields.io/github/downloads/bendr0id/xmrigCC/latest/total.svg" alt="Downloads latest"></a>
