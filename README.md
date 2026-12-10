@@ -16,6 +16,18 @@
   <img src="https://i.imgur.com/7mi0WCe.png" width="320" alt="XMRigCC - remote management and monitoring for XMRig mining farms">
 </p>
 
+## What is XMRigCC?
+
+XMRigCC is a fork of [XMRig](https://github.com/xmrig/xmrig) which adds remote control and monitoring to your mining fleet. Every miner carries a built-in CC client that reports status, hashrate and logs to a self-hosted **XMRigCC server** (CC = command and control); an optional **xmrigDaemon** keeps the miner alive and applies updates. From the bundled web dashboard you control all miners in one place:
+
+* send commands like *start/stop mining*, *restart/shutdown/reboot* or *shell execute* to a single miner or the whole fleet
+* assign config templates to multiple miners with a single click and let them switch configs without connecting to each of them
+* watch miner logs with the built-in remote log viewer and monitor your miners in real time
+* roll out miner updates remotely with a click ([Howto](doc/REMOTE_MINER_UPDATE.md))
+* get automatic notifications via **Pushover** or **Telegram** when the hashrate drops or a miner goes offline — no need to watch your miners all day
+
+Windows, Linux, FreeBSD, macOS and Android rigs can live on a single XMRigCC server, mixed in one fleet. Everything is self-hosted - your mining data never leaves your own infrastructure.
+
 ## Table of contents
 * [What is XMRigCC?](#what-is-xmrigcc)
 * [Architecture](#architecture)
@@ -32,18 +44,6 @@
 * [Common issues](#common-issues)
 * [Donations](#donations)
 * [Contact](#contact)
-
-## What is XMRigCC?
-
-XMRigCC is a fork of [XMRig](https://github.com/xmrig/xmrig) which adds remote control and monitoring to your mining fleet. Every miner carries a built-in CC client that reports status, hashrate and logs to a self-hosted **XMRigCC server** (CC = command and control); an optional **xmrigDaemon** keeps the miner alive and applies updates. From the bundled web dashboard you control all miners in one place:
-
-* send commands like *start/stop mining*, *restart/shutdown/reboot* or *shell execute* to a single miner or the whole fleet
-* assign config templates to multiple miners with a single click and let them switch configs without connecting to each of them
-* watch miner logs with the built-in remote log viewer and monitor your miners in real time
-* roll out miner updates remotely with a click ([Howto](doc/REMOTE_MINER_UPDATE.md))
-* get automatic notifications via **Pushover** or **Telegram** when the hashrate drops or a miner goes offline — no need to watch your miners all day
-
-Windows, Linux, FreeBSD, macOS and Android rigs can live on a single XMRigCC server, mixed in one fleet. Everything is self-hosted - your mining data never leaves your own infrastructure.
 
 ## Architecture
 
