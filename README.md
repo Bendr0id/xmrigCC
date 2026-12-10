@@ -1,7 +1,5 @@
 # XMRigCC
 
-**Self-hosted command & control (CC) server, web dashboard and remote management for XMRig / RandomX (Monero) mining farms** — control your whole miner fleet from one browser, on Windows, Linux, FreeBSD, macOS and Android.
-
 <p align="center">
   <a href="https://github.com/Bendr0id/xmrigCC/actions/workflows/build_ubuntu.yml"><img src="https://github.com/Bendr0id/xmrigCC/actions/workflows/build_ubuntu.yml/badge.svg" alt="Build"></a>
   <a href="https://github.com/Bendr0id/xmrigCC/releases"><img src="https://img.shields.io/github/release/bendr0id/xmrigCC/all.svg" alt="GitHub release"></a>
@@ -12,9 +10,12 @@
   <a href="https://discord.gg/r3rCKTB"><img src="https://img.shields.io/discord/454197671528366100?logo=discord" alt="Discord"></a>
 </p>
 
+**Self-hosted command & control (CC) server, web dashboard and remote management for XMRig / RandomX (Monero) mining farms** — control your whole miner fleet from one browser, on Windows, Linux, FreeBSD, macOS and Android.
+
 <p align="center">
   <img src="https://i.imgur.com/7mi0WCe.png" width="320" alt="XMRigCC - remote management and monitoring for XMRig mining farms">
 </p>
+
 
 ## What is XMRigCC?
 
