@@ -1,9 +1,10 @@
 # XMRigCC
 
-XMRigCC is a high performance, open source, cross platform RandomX, GhostRider, KawPow, CryptoNight
-unified CPU/GPU miner. Official binaries are available for Windows, Linux, freebsd, macOS and Android.
+**Self-hosted command & control (CC) server, web dashboard and remote management for XMRig / RandomX (Monero) mining farms** — control your whole miner fleet from one browser, on Windows, Linux, FreeBSD, macOS and Android.
 
-[![Windows Build status](https://ci.appveyor.com/api/projects/status/l8v7cuuy320a4tpd?svg=true)](https://ci.appveyor.com/project/Bendr0id/xmrigcc)
+XMRigCC is an open source [XMRig](https://github.com/xmrig/xmrig) fork: every miner reports status, hashrate and logs to a self-hosted CC server, and one web dashboard monitors and controls all of them — remote start/stop/reboot, config templates, remote log viewer, miner updates and offline/zero-hashrate alerts via Pushover or Telegram. It remains a full cross-platform RandomX, GhostRider, KawPow and CryptoNight CPU/GPU miner with official binaries for Windows, Linux, FreeBSD, macOS and Android.
+
+[![Ubuntu 22.04 Build](https://github.com/Bendr0id/xmrigCC/actions/workflows/build_ubuntu.yml/badge.svg)](https://github.com/Bendr0id/xmrigCC/actions/workflows/build_ubuntu.yml)
 [![Docker Pulls](https://img.shields.io/docker/pulls/bendr0id/xmrigcc.svg)](https://hub.docker.com/r/bendr0id/xmrigcc/)
 [![GitHub release](https://img.shields.io/github/release/bendr0id/xmrigCC/all.svg)](https://github.com/bendr0id/xmrigCC/releases)
 [![Github downloads latest](https://img.shields.io/github/downloads/bendr0id/xmrigCC/latest/total.svg)](https://github.com/bendr0id/xmrigCC/releases)
@@ -11,51 +12,99 @@ unified CPU/GPU miner. Official binaries are available for Windows, Linux, freeb
 [![GitHub stars](https://img.shields.io/github/stars/bendr0id/xmrigCC.svg)](https://github.com/bendr0id/xmrigCC/stargazers)
 [![chat on Discord](https://img.shields.io/discord/454197671528366100?logo=discord)](https://discord.gg/r3rCKTB)
 
+![XMRigCC logo - remote management and monitoring for XMRig mining farms](https://i.imgur.com/7mi0WCe.png)
 
-![XMRigCC Logo](https://i.imgur.com/7mi0WCe.png)
+## Table of contents
+* [What is XMRigCC?](#what-is-xmrigcc)
+* [Architecture](#architecture)
+* [Features](#features)
+* [Screenshots](#screenshots)
+* [Supported algorithms](#supported-algorithms)
+* [Mining backends](#mining-backends)
+* [Companion project: xmrigcc-proxy](#companion-project-xmrigcc-proxy)
+* [Download](#download)
+* [Quick start: CC server and dashboard](#quick-start-cc-server-and-dashboard)
+* [Quick start: miner (daemon)](#quick-start-miner-daemon)
+* [CC communication over Tor](#cc-communication-over-tor)
+* [Full option reference](#full-option-reference)
+* [Common issues](#common-issues)
+* [Donations](#donations)
+* [Contact](#contact)
 
-### About [CC]
+## What is XMRigCC?
 
-XMRigCC is a [XMRig](https://github.com/xmrig/xmrig) fork which adds remote control and monitoring functions to XMRigCC miners. It lets you control your miners via a Dashboard or the REST api.
-XMRigCC has a "Command and Control" (CC) server part, a daemon to keep the XMRigCC miner alive and modifications to send the current status to the CC Server.
-The modified version can handle commands like "update config", "start/stop mining" or "restart/shutdown/reboot" which can be send from the CC-Server Dashboard.
-Assign config templates to multiple miners with a single click and let them switch configs without connecting to each of them.
-Watch your miners logs with the simple remote Log viewer and monitor you miners. When the hashrate drops or one of your miners went offline you can get a notification via
-PushOver or Telegram automatically so that you dont need to watch your miners all day.
+XMRigCC is a fork of [XMRig](https://github.com/xmrig/xmrig) which adds remote control and monitoring to your mining fleet. Every miner carries a built-in CC client that reports status, hashrate and logs to a self-hosted **XMRigCC server** (CC = command and control); an optional **xmrigDaemon** keeps the miner alive and applies updates. From the bundled web dashboard you control all miners in one place:
 
-Full Windows/Linux/OSx/Android compatible, and you can mix all on a single XMRigCC-Server.
+* send commands like *start/stop mining*, *restart/shutdown/reboot* or *shell execute* to a single miner or the whole fleet
+* assign config templates to multiple miners with a single click and let them switch configs without connecting to each of them
+* watch miner logs with the built-in remote log viewer and monitor your miners in real time
+* roll out miner updates remotely with a click ([Howto](doc/REMOTE_MINER_UPDATE.md))
+* get automatic notifications via **Pushover** or **Telegram** when the hashrate drops or a miner goes offline — no need to watch your miners all day
 
-## Latest integrated algos in XMRigCC:
+Windows, Linux, FreeBSD, macOS and Android rigs can live on a single XMRigCC server, mixed in one fleet. Everything is self-hosted - your mining data never leaves your own infrastructure.
 
-List of all supported algos can be found [here](doc/ALGORITHMS.md)
+## Architecture
 
-* **RandomX v2 (Monero)** RX variant (Algo: "rx/2")
-* **Satoshicash (SCASH)** RX variant (Algo: "rx/scash")
-* **Equilibria (XEQ)** RX variant (Algo: "rx/xeq")
-* **VKAX** Ghostrider variant Mike (Algo: "mike")
-* **XDagger** RX variant (Algo: "rx/xdag")
-* **Conceal (CCX), RYO, ...** CN variant (Algo: "cn/gpu")
-* **Ghostrider (Raptoreum)** (Algo: "gr")
-* **KawPow (Ravencoin)** (Algo: "kawpow")
-* **Graft** RX variant (Algo: "rx/graft")
-* **Yadacoin** RX variant (Algo: "rx/yada")
+Hub-and-spoke: the **CC server is the middle node** - every miner and your browser connect to it,
+nothing connects to a miner. It can sit on the same network as the rigs (simplest case: no port
+forward, TLS optional) or anywhere reachable from them - LAN, VPN, internet or Tor hidden service.
+Either way all connections are opened outbound from the rig side: no miner ever needs an inbound
+port, at most one firewall rule for the server.
 
-## XMRigCC features:
+```mermaid
+flowchart LR
+    subgraph miner [Each miner - Windows / Linux / FreeBSD / macOS / Android, no inbound ports]
+        D[xmrigDaemon] --> M[xmrigMiner]
+    end
+    B[Browser: web dashboard]
+    M <-->|status, logs, config, commands - outbound only| S[xmrigCC server: the only exposed endpoint]
+    B <-->|dashboard / REST API| S
+    S -->|offline / zero-hashrate alerts| N[Pushover / Telegram]
+```
 
+* **xmrigServer** — the CC server: REST API, web dashboard, notification delivery and the client update feed; the only component you expose (`--tls` server-side, `--cc-use-tls` on clients, or Tor hidden service - no public port needed)
+* **xmrigDaemon** — supervisor on the rig: no network connection of its own; it applies pending miner updates, launches xmrigMiner and restarts it after crashes or exits
+* **xmrigMiner** — the actual miner worker (RandomX, GhostRider, KawPow, CryptoNight, …) with built-in CC client: reports status and logs, executes remote commands and downloads updates
+
+## Features
+
+* Command and control server with REST API for your whole mining farm
+* Web dashboard with fleet statistics and hashrate graphs (CPU + GPU)
+* Remote control of miners: start/stop, restart/shutdown/reboot, remote shell execute
+* Remote miner configuration: simple config editor, config templates, apply to all miners
+* Remote miner upgrades (self-update from the CC server)
+* Remote logging of every miner
+* Monitoring with alarm notifications via Pushover and Telegram (offline, zero hashrate, recovery, hourly status)
+* Daemon to restart the miner automatically
+* Full SSL/TLS support for the CC communication
+* Route CC communication through Tor or any SOCKS5/HTTP proxy (`--cc-socks-proxy`, `--cc-http-proxy`)
 * Better performance on ARMv8 CPUs
-* Full SSL/TLS support
 * NUMA support
-* Command and control server
-* CC Dashboard with:
-    * statistics of all connected miners with graphs (CPU+GPU)
-    * remote control miners (start/stop/restart/shutdown/execute)
-    * remote configure miners
-    * remote miner upgrade **[Howto](doc/REMOTE_MINER_UPDATE.md)**
-    * simple config editor for miner / config templates / apply to all
-    * monitoring
-    * remote logging 
-    * configurable alarm notifications via Pushover and Telegram
-* Daemon to restart the miner
+
+## Screenshots
+
+**XMRigCC web dashboard — miner fleet statistics and remote control**
+
+<img src="doc/screenshot_dashboard.png" width="800" alt="XMRigCC web dashboard showing miner fleet statistics, hashrate graphs and remote control buttons">
+
+**XMRigCC miner console**
+
+<img src="doc/screenshot.png" width="800" alt="XMRigCC miner console output with hashrate and connection status">
+
+## Supported algorithms
+
+Only the recently added algos are listed here - the complete list of all supported algorithms,
+including older and removed ones, is in [doc/ALGORITHMS.md](doc/ALGORITHMS.md).
+
+Recently added:
+
+* **RandomX v2** RX variant (Algo: "rx/2") - 3.5.0
+* **Satoshicash (SCASH)** RX variant (Algo: "rx/scash") - 3.4.9, +25% faster than cpuminer-scash
+* **Equilibria (XEQ)** RX variant (Algo: "rx/xeq") - 3.4.2
+* **VKAX** Ghostrider variant Mike (Algo: "ghostrider/mike") - 3.3.1
+* **XDagger** RX variant (Algo: "rx/xdag") - 3.2.1
+
+Removed as dead in 3.5.0: Virel ("rx/vrl") and Tuske ("rx/tuske").
 
 ## Mining backends
 - **CPU** (x86/x64/ARMv7/ARMv8/RISC-V)
@@ -64,34 +113,63 @@ List of all supported algos can be found [here](doc/ALGORITHMS.md)
      - XMRig's official [CUDA plugin](https://github.com/xmrig/xmrig-cuda/releases) 
      - MoneroOcean's [CUDA plugin](https://github.com/MoneroOcean/xmrig-cuda/releases) **with CN/GPU** support
 
-**XMRigCC Server/Dashboard**
+## Companion project: xmrigcc-proxy
 
-<img src="doc/screenshot_dashboard.png" width="800" >
-
-**XMRigCC Miner**
-
-<img src="doc/screenshot.png" width="800" >
-
-#### Table of contents
-* [Download](#download)
-* [Usage](#usage)
-* [Wiki/Building/Howto](https://github.com/Bendr0id/xmrigCC/wiki/)
-* [Common Issues](#common-issues)
-* [Donations](#donations)
-* [Contacts](#contact)
+[xmrigcc-proxy](https://github.com/Bendr0id/xmrigcc-proxy) is a high-performance Monero Stratum proxy for XMRigCC: miners connect to the proxy like they would to a pool, and the proxy forwards the jobs to the upstream pool — it consolidates tens of thousands of worker connections into a handful of pool-side connections and is compatible with all algorithms supported by XMRigCC.
 
 ## Download
 * Binary releases: https://github.com/Bendr0id/xmrigCC/releases
+* Docker image (server + dashboard): https://hub.docker.com/r/bendr0id/xmrigcc/
 * Git tree: https://github.com/Bendr0id/xmrigCC.git
     * Clone with `git clone https://github.com/Bendr0id/xmrigCC.git` :hammer: [official XMRig Build instructions](https://xmrig.com/docs/miner/build)
+* Wiki, building and howtos: https://github.com/Bendr0id/xmrigCC/wiki/
 
-## Usage
-### Basic example XMRigCCServer
+## Quick start: CC server and dashboard
+
+Start the XMRigCC server (CC server + web dashboard + REST API):
 ```
 xmrigServer --port=3344 --user=admin --pass=pass --token=SECRET_TOKEN_TO_ACCESS_CC_SERVER
 ```
+Then open `http://your-server:3344` in a browser. Full option list in the [option reference](#full-option-reference).
 
-### Options XMRigCCServer
+## Quick start: miner (daemon)
+
+Start a miner rig connected to the CC server:
+```
+xmrigDaemon -o pool.hashvault.pro:5555 -u YOUR_WALLET -p x -k --cc-url=IP_OF_CC_SERVER:PORT --cc-access-token=SECRET_TOKEN_TO_ACCESS_CC_SERVER --cc-worker-id=OPTIONAL_WORKER_NAME
+```
+Full option list in the [option reference](#full-option-reference).
+
+## CC communication over Tor
+
+The CC client can route all communication with the CC server through a SOCKS5 proxy — e.g. through Tor. The CC server hostname (including `.onion` addresses) is resolved by Tor itself, so the miner needs neither DNS nor a direct route to the server, and the server needs no public port or port forward:
+
+```
+# miner rig with a local Tor SOCKS5 proxy on port 9050
+xmrigDaemon -o pool.example.org:3333 -u YOUR_WALLET -p x \
+    --cc-url=YOURONIONADDRESS.onion:3344 \
+    --cc-socks-proxy=127.0.0.1:9050 \
+    --cc-access-token=SECRET_TOKEN_TO_ACCESS_CC_SERVER
+```
+
+On the server side, expose the CC server as a Tor hidden service (`torrc`):
+
+```
+HiddenServiceDir /var/lib/tor/xmrigcc-server/
+HiddenServicePort 3344 127.0.0.1:3344
+```
+
+The onion hostname is then in `/var/lib/tor/xmrigcc-server/hostname` — use it in `--cc-url` on the miners. The dashboard works the same way: open `http://<onion-hostname>:3344` in a Tor Browser.
+
+Notes:
+* `--cc-http-proxy=URL` works the same way for regular HTTP proxies.
+* Tor already provides transport encryption; add `--cc-use-tls` on top if you want it. The access token remains the authentication factor.
+* In the JSON config, every server entry carries its own `socks-proxy`/`http-proxy` key, so failover servers can use different routes.
+* The scheme prefix (`http://`, `https://`, `socks5://`) is optional and ignored - pass plain `host:port`.
+
+## Full option reference
+
+### Options xmrigServer
 ```
   -b, --bind arg                The CC Server bind ip (default: 0.0.0.0)
   -p, --port N                  The CC Server port
@@ -130,12 +208,6 @@ xmrigServer --port=3344 --user=admin --pass=pass --token=SECRET_TOKEN_TO_ACCESS_
                                 (default: 1000)
   -c, --config FILE             The JSON-format configuration file to use
   -h, --help                    Print this help
-```
-
-
-### Basic example xmrigDaemon
-```
-xmrigDaemon -o pool.hashvault.pro:5555 -u YOUR_WALLET -p x -k --cc-url=IP_OF_CC_SERVER:PORT --cc-access-token=SECRET_TOKEN_TO_ACCESS_CC_SERVER --cc-worker-id=OPTIONAL_WORKER_NAME
 ```
 
 ### Options xmrigDaemon
@@ -223,6 +295,8 @@ TLS:
 CC feature:
       --cc-disabled                 disable CC Client feature
       --cc-url=URL                  url of the CC Server
+      --cc-http-proxy=URL           http_proxy url to use for communication with the CC Server
+      --cc-socks-proxy=URL          socks_proxy url to use for communication with the CC Server
       --cc-access-token=T           access token for CC Server
       --cc-worker-id=ID             custom worker-id for CC Server
       --cc-update-interval-s=N      status update interval in seconds (default: 10 min: 1)
@@ -251,7 +325,6 @@ Misc:
       --pause-on-active=N       pause mine when the user is active (resume after N seconds of last activity)
       --no-dmi                  disable DMI/SMBIOS reader
 ```
-
 
 ## Common Issues
 ### XMRigMiner
