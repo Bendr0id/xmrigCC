@@ -12,7 +12,7 @@ XMRigCC is an open source [XMRig](https://github.com/xmrig/xmrig) fork: every mi
 [![GitHub stars](https://img.shields.io/github/stars/bendr0id/xmrigCC.svg)](https://github.com/bendr0id/xmrigCC/stargazers)
 [![chat on Discord](https://img.shields.io/discord/454197671528366100?logo=discord)](https://discord.gg/r3rCKTB)
 
-![XMRigCC logo - remote management and monitoring for XMRig mining farms](https://i.imgur.com/7mi0WCe.png)
+<img src="https://i.imgur.com/7mi0WCe.png" width="320" alt="XMRigCC logo - remote management and monitoring for XMRig mining farms">
 
 ## Table of contents
 * [What is XMRigCC?](#what-is-xmrigcc)
