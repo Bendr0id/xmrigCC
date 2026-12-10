@@ -2,15 +2,19 @@
 
 **Self-hosted command & control (CC) server, web dashboard and remote management for XMRig / RandomX (Monero) mining farms** — control your whole miner fleet from one browser, on Windows, Linux, FreeBSD, macOS and Android.
 
-[![Build](https://github.com/Bendr0id/xmrigCC/actions/workflows/build_ubuntu.yml/badge.svg)](https://github.com/Bendr0id/xmrigCC/actions/workflows/build_ubuntu.yml)
-[![GitHub release](https://img.shields.io/github/release/bendr0id/xmrigCC/all.svg)](https://github.com/Bendr0id/xmrigCC/releases)
-[![Github downloads latest](https://img.shields.io/github/downloads/bendr0id/xmrigCC/latest/total.svg)](https://github.com/Bendr0id/xmrigCC/releases)
-[![Github downloads total](https://img.shields.io/github/downloads/bendr0id/xmrigCC/total.svg)](https://github.com/Bendr0id/xmrigCC/releases)
-[![Docker Pulls](https://img.shields.io/docker/pulls/bendr0id/xmrigcc.svg)](https://hub.docker.com/r/bendr0id/xmrigcc/)
-[![GitHub stars](https://img.shields.io/github/stars/bendr0id/xmrigCC.svg)](https://github.com/Bendr0id/xmrigCC/stargazers)
-[![chat on Discord](https://img.shields.io/discord/454197671528366100?logo=discord)](https://discord.gg/r3rCKTB)
+<p align="center">
+  <a href="https://github.com/Bendr0id/xmrigCC/actions/workflows/build_ubuntu.yml"><img src="https://github.com/Bendr0id/xmrigCC/actions/workflows/build_ubuntu.yml/badge.svg" alt="Build"></a>
+  <a href="https://github.com/Bendr0id/xmrigCC/releases"><img src="https://img.shields.io/github/release/bendr0id/xmrigCC/all.svg" alt="GitHub release"></a>
+  <a href="https://github.com/Bendr0id/xmrigCC/releases"><img src="https://img.shields.io/github/downloads/bendr0id/xmrigCC/latest/total.svg" alt="Downloads latest"></a>
+  <a href="https://github.com/Bendr0id/xmrigCC/releases"><img src="https://img.shields.io/github/downloads/bendr0id/xmrigCC/total.svg" alt="Downloads total"></a>
+  <a href="https://hub.docker.com/r/bendr0id/xmrigcc/"><img src="https://img.shields.io/docker/pulls/bendr0id/xmrigcc.svg" alt="Docker Pulls"></a>
+  <a href="https://github.com/Bendr0id/xmrigCC/stargazers"><img src="https://img.shields.io/github/stars/bendr0id/xmrigCC.svg" alt="GitHub stars"></a>
+  <a href="https://discord.gg/r3rCKTB"><img src="https://img.shields.io/discord/454197671528366100?logo=discord" alt="Discord"></a>
+</p>
 
-![XMRigCC logo - remote management and monitoring for XMRig mining farms](https://i.imgur.com/7mi0WCe.png)
+<p align="center">
+  <img src="https://i.imgur.com/7mi0WCe.png" width="320" alt="XMRigCC - remote management and monitoring for XMRig mining farms">
+</p>
 
 ## Table of contents
 * [What is XMRigCC?](#what-is-xmrigcc)
