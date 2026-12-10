@@ -4,7 +4,7 @@
 
 XMRigCC is an open source [XMRig](https://github.com/xmrig/xmrig) fork: every miner reports status, hashrate and logs to a self-hosted CC server, and one web dashboard monitors and controls all of them — remote start/stop/reboot, config templates, remote log viewer, miner updates and offline/zero-hashrate alerts via Pushover or Telegram. It remains a full cross-platform RandomX, GhostRider, KawPow and CryptoNight CPU/GPU miner with official binaries for Windows, Linux, FreeBSD, macOS and Android.
 
-[![Ubuntu 22.04 Build](https://github.com/Bendr0id/xmrigCC/actions/workflows/build_ubuntu.yml/badge.svg)](https://github.com/Bendr0id/xmrigCC/actions/workflows/build_ubuntu.yml)
+[![Build](https://github.com/Bendr0id/xmrigCC/actions/workflows/build_ubuntu.yml/badge.svg)](https://github.com/Bendr0id/xmrigCC/actions/workflows/build_ubuntu.yml)
 [![Docker Pulls](https://img.shields.io/docker/pulls/bendr0id/xmrigcc.svg)](https://hub.docker.com/r/bendr0id/xmrigcc/)
 [![GitHub release](https://img.shields.io/github/release/bendr0id/xmrigCC/all.svg)](https://github.com/bendr0id/xmrigCC/releases)
 [![Github downloads latest](https://img.shields.io/github/downloads/bendr0id/xmrigCC/latest/total.svg)](https://github.com/bendr0id/xmrigCC/releases)
