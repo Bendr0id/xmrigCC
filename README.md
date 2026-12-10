@@ -12,7 +12,7 @@
 
 **Self-hosted command & control (CC) server, web dashboard and remote management for XMRig / RandomX (Monero) mining farms** — control your whole miner fleet from one browser, on Windows, Linux, FreeBSD, macOS and Android.
 
-<p align="center">
+<p>
   <img src="https://i.imgur.com/7mi0WCe.png" width="320" alt="XMRigCC - remote management and monitoring for XMRig mining farms">
 </p>
 
