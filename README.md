@@ -2,15 +2,16 @@
 
 **Self-hosted command & control (CC) server, web dashboard and remote management for XMRig / RandomX (Monero) mining farms** — control your whole miner fleet from one browser, on Windows, Linux, FreeBSD, macOS and Android.
 
-XMRigCC is an open source [XMRig](https://github.com/xmrig/xmrig) fork: every miner reports status, hashrate and logs to a self-hosted CC server, and one web dashboard monitors and controls all of them — remote start/stop/reboot, config templates, remote log viewer, miner updates and offline/zero-hashrate alerts via Pushover or Telegram. It remains a full cross-platform RandomX, GhostRider, KawPow and CryptoNight CPU/GPU miner with official binaries for Windows, Linux, FreeBSD, macOS and Android.
-
 [![Build](https://github.com/Bendr0id/xmrigCC/actions/workflows/build_ubuntu.yml/badge.svg)](https://github.com/Bendr0id/xmrigCC/actions/workflows/build_ubuntu.yml)
 [![Docker Pulls](https://img.shields.io/docker/pulls/bendr0id/xmrigcc.svg)](https://hub.docker.com/r/bendr0id/xmrigcc/)
-[![GitHub release](https://img.shields.io/github/release/bendr0id/xmrigCC/all.svg)](https://github.com/bendr0id/xmrigCC/releases)
-[![Github downloads latest](https://img.shields.io/github/downloads/bendr0id/xmrigCC/latest/total.svg)](https://github.com/bendr0id/xmrigCC/releases)
-[![Github downloads total](https://img.shields.io/github/downloads/bendr0id/xmrigCC/total.svg)](https://github.com/bendr0id/xmrigCC/releases)
-[![GitHub stars](https://img.shields.io/github/stars/bendr0id/xmrigCC.svg)](https://github.com/bendr0id/xmrigCC/stargazers)
+[![GitHub release](https://img.shields.io/github/release/bendr0id/xmrigCC/all.svg)](https://github.com/Bendr0id/xmrigCC/releases)
+[![Github downloads latest](https://img.shields.io/github/downloads/bendr0id/xmrigCC/latest/total.svg)](https://github.com/Bendr0id/xmrigCC/releases)
+[![Github downloads total](https://img.shields.io/github/downloads/bendr0id/xmrigCC/total.svg)](https://github.com/Bendr0id/xmrigCC/releases)
+[![GitHub stars](https://img.shields.io/github/stars/bendr0id/xmrigCC.svg)](https://github.com/Bendr0id/xmrigCC/stargazers)
 [![chat on Discord](https://img.shields.io/discord/454197671528366100?logo=discord)](https://discord.gg/r3rCKTB)
+
+XMRigCC is an open source [XMRig](https://github.com/xmrig/xmrig) fork: every miner reports status, hashrate and logs to a self-hosted CC server, and one web dashboard monitors and controls all of them — remote start/stop/reboot, config templates, remote log viewer, miner updates and offline/zero-hashrate alerts via Pushover or Telegram. It remains a full cross-platform RandomX, GhostRider, KawPow and CryptoNight CPU/GPU miner with official binaries for Windows, Linux, FreeBSD, macOS and Android.
+
 
 ![XMRigCC logo - remote management and monitoring for XMRig mining farms](https://i.imgur.com/7mi0WCe.png)
 
